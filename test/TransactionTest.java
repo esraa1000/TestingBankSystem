@@ -75,7 +75,7 @@ public class TransactionTest {
         Account acc= new Account(200,AccountState.VERIFIED);
         Client c= new Client(580);
         TransactionProcessor tp= new TransactionProcessor(acc,c);
-        assertFalse(tp.processWithdrawal(acc,100));
+        assertFalse(tp.processWithdrawal(acc,100.0));
         assertEquals(200, acc.getBalance(), 1e-9);
     }
 

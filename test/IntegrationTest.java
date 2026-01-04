@@ -1,8 +1,5 @@
-package test;
-import main.Account;
-import main.AccountState;
-import main.AccountService;
-import main.TransactionProcessor;
+//package test;
+import main.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -43,7 +40,8 @@ public class IntegrationTest {
     void testProcessorIntegrationWithVerifiedAccount() {
         // Setup: Verified account with 1000 balance
         Account acc = new Account(1000, AccountState.VERIFIED);
-        TransactionProcessor processor = new TransactionProcessor();
+        Client dummyClient = new Client(700);
+        TransactionProcessor processor = new TransactionProcessor(acc, dummyClient); // Client is not used in this test
         
         // Execute: Processor calls Account methods directly
         boolean success = processor.processWithdrawal(acc, 200);
@@ -140,7 +138,8 @@ public class IntegrationTest {
     @Test
     void testProcessorIntegrationForDeposit() {
         Account acc = new Account(500, AccountState.VERIFIED);
-        TransactionProcessor processor = new TransactionProcessor();
+        Client dummyClient = new Client(700);
+        TransactionProcessor processor = new TransactionProcessor(acc, dummyClient);
         
         boolean success = processor.processDeposit(acc, 300);
         
@@ -152,7 +151,8 @@ public class IntegrationTest {
     @Test
     void testProcessorWithSuspendedAccount() {
         Account acc = new Account(500, AccountState.SUSPENDED);
-        TransactionProcessor processor = new TransactionProcessor();
+        Client dummyClient = new Client(700);
+        TransactionProcessor processor = new TransactionProcessor(acc, dummyClient);
         
         boolean success = processor.processDeposit(acc, 100);
         
@@ -211,8 +211,9 @@ public class IntegrationTest {
     @Test
     void testConsistencyBetweenComponents() {
         Account acc = new Account(300, AccountState.VERIFIED);
+        Client dummyClient = new Client(700);
         AccountService service = new AccountService();
-        TransactionProcessor processor = new TransactionProcessor();
+        TransactionProcessor processor = new TransactionProcessor(acc, dummyClient);
         
         // Both should produce same result for same input
         String serviceResult = service.deposit(acc, 100);
