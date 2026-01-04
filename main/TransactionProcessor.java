@@ -10,6 +10,9 @@ public class TransactionProcessor {
     }
 
     public boolean processDeposit(Account account, double amount) {
+        if (client.getCreditScore() < 600) {
+            return false; // Reject deposit for low credit score clients
+        }
         return account.deposit(amount);
     }
 
