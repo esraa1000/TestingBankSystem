@@ -1,5 +1,7 @@
 import main.Account;
 import main.AccountState;
+import main.Client;
+import main.TransactionProcessor;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -60,6 +62,24 @@ public class TransactionTest {
         assertFalse(acc.withdraw(1000));
 
 
+    }
+
+    @Test
+    void testWithdraw_blockLowCredit(){
+        Account acc= new Account(200,AccountState.VERIFIED);
+        Client c= new Client(580);
+        TransactionProcessor tp= new TransactionProcessor(acc,c);
+        assertFalse(tp.processWithdrawal(acc,100));
+        assertEquals(200, acc.getBalance(), 1e-9);
+    }
+
+    @Test
+    void testWithdraw_allowHighCredit(){
+        Account acc= new Account(200,AccountState.VERIFIED);
+        Client c= new Client(700);
+        TransactionProcessor tp= new TransactionProcessor(acc,c);
+        assertTrue(tp.processWithdrawal(acc,100));
+        assertEquals(100, acc.getBalance(), 1e-9);
     }
 
 
